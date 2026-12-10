@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Media Store</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/login.js" defer></script>
+</head>
+<body class="login-page">
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="wordmark">Media<b>Store</b></span></div>
+    <div>
+      <h1>Welcome back</h1>
+      <p class="muted">Your team's creative library: reels, shoots, designs and briefs in one place.</p>
+    </div>
+    <label>Username <input name="username" autocomplete="username" required autofocus></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <p id="loginError" class="error" role="alert" hidden></p>
+    <button class="btn primary" type="submit">Log in</button>
+  </form>
+</body>
+</html>

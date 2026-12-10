@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Store</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside id="sidebar" class="sidebar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="wordmark">Media<b>Store</b></span>
+        <button id="closeSidebar" class="icon-btn only-mobile" aria-label="Close menu" data-icon="x"></button>
+      </div>
+
+      <button id="uploadBtn" class="btn primary wide" data-icon="upload">Upload files</button>
+
+      <nav id="nav" class="nav" aria-label="Library"></nav>
+
+      <div class="nav-section">
+        <span>Folders</span>
+        <button id="newFolderBtn" class="icon-btn small" aria-label="New folder" title="New folder" data-icon="plus"></button>
+      </div>
+      <nav id="folders" class="nav folders" aria-label="Folders"></nav>
+
+      <div class="sidebar-foot">
+        <section class="card storage">
+          <div class="card-title"><span data-icon="database"></span>Storage</div>
+          <div id="storageText" class="small"></div>
+          <div class="meter" role="meter" aria-label="Disk used"><div id="meterFill"></div></div>
+          <div class="meter-label"><span>Disk</span><span>Library by type</span></div>
+          <div id="kindBar" class="kind-bar" aria-hidden="true"></div>
+          <div id="kindBreakdown" class="breakdown"></div>
+          <div id="storageAlert" class="alert" hidden></div>
+        </section>
+        <section class="card backup">
+          <div class="card-title"><span data-icon="shield"></span>Backup</div>
+          <div id="backupText" class="small"></div>
+          <div id="convertText" class="small muted"></div>
+          <button id="backupNow" class="btn ghost small" hidden>Back up now</button>
+        </section>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim" hidden></div>
+
+    <!-- ============ Main ============ -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn only-mobile" aria-label="Show menu" data-icon="menu"></button>
+        <label class="search">
+          <span data-icon="search"></span>
+          <input id="search" type="search" placeholder="Search files…" aria-label="Search files" autocomplete="off">
+          <kbd>/</kbd>
+        </label>
+        <div class="filters">
+          <select id="kind" aria-label="File type"><option value="">All types</option></select>
+          <select id="uploader" aria-label="Uploaded by"><option value="">Everyone</option></select>
+          <select id="sort" aria-label="Sort">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="name">Name A–Z</option>
+            <option value="largest">Largest</option>
+            <option value="smallest">Smallest</option>
+          </select>
+          <div class="seg" role="group" aria-label="View">
+            <button id="viewGrid" class="icon-btn" aria-label="Grid view" title="Grid view" data-icon="grid"></button>
+            <button id="viewList" class="icon-btn" aria-label="List view" title="List view" data-icon="list"></button>
+          </div>
+        </div>
+        <div class="user">
+          <button id="userBtn" class="avatar-btn" aria-haspopup="true" aria-label="Account menu"></button>
+          <div id="userMenu" class="menu" hidden></div>
+        </div>
+      </header>
+
+      <main id="main" class="main">
+        <div class="page-head">
+          <div>
+            <div id="crumbs" class="crumbs"></div>
+            <h1 id="viewTitle">All files</h1>
+            <div id="count" class="muted small"></div>
+          </div>
+          <div id="headActions" class="head-actions"></div>
+        </div>
+        <div id="resumeHint" class="notice" hidden></div>
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty" hidden></div>
+        <div class="more-wrap"><button id="more" class="btn ghost" hidden>Load more</button></div>
+      </main>
+    </div>
+  </div>
+
+  <input id="fileInput" type="file" multiple hidden>
+
+  <!-- Selection bar -->
+  <div id="selBar" class="selbar" hidden></div>
+
+  <div id="dropOverlay" class="drop-overlay" hidden>
+    <div><span data-icon="upload"></span><strong>Drop files to upload</strong><small id="dropTarget"></small></div>
+  </div>
+
+  <section id="uploads" class="uploads" hidden aria-label="Uploads">
+    <header>
+      <strong id="uploadsTitle">Uploads</strong>
+      <span class="spacer"></span>
+      <button id="clearDone" class="btn ghost small">Clear finished</button>
+      <button id="toggleUploads" class="icon-btn small" aria-label="Collapse" data-icon="chevron-down"></button>
+    </header>
+    <div id="uploadList" class="upload-list"></div>
+  </section>
+
+  <dialog id="viewer" class="viewer"></dialog>
+  <dialog id="modal" class="modal"></dialog>
+  <dialog id="team" class="modal team"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules/
+data/
+.env
+MYSQL_ROOT_PASSWORD.txt
+logs/
